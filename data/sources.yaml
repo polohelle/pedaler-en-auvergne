@@ -393,6 +393,208 @@ sources:
       que la page, ou passer par les ressources data.gouv.fr si leur accès est permis. Usage :
       chiffres clés pour des brèves, avec la licence citée. Connexions parfois coupées.
 
+  - nom: Ville de Thiers — actualités
+    url: https://www.ville-thiers.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville d'Ambert — actualités
+    url: https://www.ville-ambert.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Billom — actualités
+    url: https://www.billom.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville d'Aubière — actualités
+    url: https://www.ville-aubiere.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Beaumont — actualités
+    url: https://www.beaumont63.fr/spip.php?page=backend
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations. Premier passage : réunion publique sur la circulation le 9 décembre 2026.
+  - nom: Ville de Lempdes — actualités
+    url: https://www.ville-lempdes.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Châtel-Guyon — actualités
+    url: https://www.chatel-guyon.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Lezoux — actualités
+    url: https://www.lezoux.fr/feed/
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Volvic — actualités
+    url: https://www.ville-volvic.fr/rss.xml
+    type: rss
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : flux mal formé (lecture par expression régulière) ; flux d'actualités de la commune, lu le jour de l'ajout ; y chercher réunions publiques, conseils municipaux, aménagements cyclables, stationnement, consultations.
+  - nom: Ville de Clermont-Ferrand — actualités
+    url: https://clermont-ferrand.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations. Les décisions vélo passent surtout par Clermont Auvergne Métropole et le SMTC.
+  - nom: Ville de Riom — actualités
+    url: https://www.ville-riom.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : le flux /feed/ répond mais reste vide ; pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Ville de Cournon-d'Auvergne — actualités
+    url: https://www.cournon-auvergne.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : le flux /feed/ s'arrête en 2024 ; pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Ville de Cébazat — actualités
+    url: https://www.cebazat.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : le flux /feed/ est vide ; pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Ville de Gerzat — actualités
+    url: https://www.ville-gerzat.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Ville de Romagnat — actualités
+    url: https://www.ville-romagnat.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations. Le site présente une aide communale à l'achat d'un vélo à assistance électrique.
+  - nom: Ville de Ceyrat — actualités
+    url: https://www.ceyrat.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Ville de Royat — actualités
+    url: https://www.royat.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations. Le site présente une aide communale à l'achat d'un vélo à assistance électrique.
+  - nom: Ville du Cendre — actualités
+    url: https://www.lecendre.fr/
+    type: page
+    niveau: local
+    departement: '63'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  # Sites de communes non retenus au 2026-11-30 : Issoire, Chamalières et Pont-du-Château
+  # refusent la lecture automatique (HTTP 418) ; mozac.fr ne répond pas. À consulter à la
+  # main ou via les relais (Vélo-Cité 63, médias locaux).
+
   # --- Local : Allier ------------------------------------------------------
 
   - nom: Conseil départemental de l'Allier
@@ -558,6 +760,20 @@ sources:
       septembre 2026 (concentration de cyclotouristes à Bessay, randonnée féminine à
       Saint-Pourçain), rythme de quelques articles par an. Le flux des événements
       (/rss/evenement) est vide. Résumé rédigé et lien seulement.
+
+  - nom: Ville de Moulins — actualités
+    url: https://www.ville-moulins.fr/
+    type: page
+    niveau: local
+    departement: '03'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  # Sites de communes non retenus au 2026-11-30 : montlucon.com ne répond pas ; le flux de
+  # ville-vichy.fr est vide (voir l'entrée « Ville de Vichy — à vélo »).
 
   # --- Local : Cantal ------------------------------------------------------
 
@@ -818,6 +1034,18 @@ sources:
       environ un par semaine. Le vélo y est rare (surtout le rugby du Stade aurillacois) : source
       d'appoint, à filtrer par mot-clé. Reprise : résumé rédigé et lien.
 
+  - nom: Ville de Saint-Flour — actualités
+    url: https://www.saint-flour.net/
+    type: page
+    niveau: local
+    departement: '15'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : le flux /feed/ est vide ; pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+
   # --- Local : Haute-Loire -------------------------------------------------
 
   - nom: La Puycyclette (Le Puy-en-Velay)
@@ -949,6 +1177,31 @@ sources:
       d'événements vélo (aucun parmi les 12 premiers) : passage mensuel pour repérer les
       randonnées et le gravel du Brivadois. Le flux /feed/ du site existe mais publie très peu
       (dernier article du 13 novembre 2026, le précédent du 18 septembre). Résumé et lien.
+
+  - nom: Ville du Puy-en-Velay — mobilité douce
+    url: https://www.lepuyenvelay.fr/cadre-de-vie/Mobilite-douce-n35.html
+    type: page
+    niveau: local
+    departement: '43'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : page mobilité douce de la ville, sans flux ; y suivre aménagements, stationnement vélo et consultations.
+  - nom: Ville d'Yssingeaux — actualités
+    url: https://www.yssingeaux.fr/fr/
+    type: page
+    niveau: local
+    departement: '43'
+    acteur: null
+    fiabilite: haute
+    frequence: mensuelle
+    dernier_passage: '2026-11-30'
+    notes: >-
+      Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  # Sites de communes non retenus au 2026-11-30 : ville-brioude.fr et monistrol-sur-loire.fr
+  # ne répondent pas.
 
   # --- Régional : Auvergne et Auvergne-Rhône-Alpes ------------------------
 
