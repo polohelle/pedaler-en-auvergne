@@ -9,7 +9,7 @@ departement: '63'
 tarif: Entrée libre et gratuite
 source_url: https://www.beaumont63.fr/le-9-decembre-a-18h-une-reunion-publique-sur-la-circulation-a-beaumont
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 La commune de Beaumont invite les habitants à une première réunion publique sur la circulation :
