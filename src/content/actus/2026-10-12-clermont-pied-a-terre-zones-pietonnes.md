@@ -79,3 +79,9 @@ voit un premier signe d'écoute, mais conteste plusieurs de ses propos : selon l
 les voies latérales de la place de Jaude ne sont plus ouvertes aux vélos, et il suffirait de
 verbaliser les comportements dangereux plutôt que d'interdire le vélo dans plus de 50 rues
 ([réaction de l'association](https://www.velocite63.fr/appel-de-commercants-contre-l-arrete-reaction)).
+
+**Une lettre ouverte au maire.** Le 29 novembre, Vélo-Cité 63 a rendu publique une lettre
+ouverte au maire de Clermont-Ferrand, datée de la veille. Après un premier courrier le
+9 novembre, l'association y renouvelle sa demande de rendez-vous pour discuter des
+effets de l'arrêté du 12 octobre et des alternatives possibles
+([lettre ouverte](https://www.velocite63.fr/lettre-ouverte-au-maire-de-clermont-ferrand)).
