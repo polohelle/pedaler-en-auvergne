@@ -10,7 +10,7 @@ commune: Besse-et-Saint-Anastaise
 departement: '63'
 source_url: https://www.auvergnerhonealpescyclisme.com/attribution-des-epreuves-officielles-2027/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 La station de Super-Besse accueille une épreuve régionale de VTT de descente sur deux jours,

@@ -10,7 +10,7 @@ commune: Sainte-Sigolène
 departement: '43'
 source_url: https://www.auvergnerhonealpescyclisme.com/attribution-des-epreuves-officielles-2027/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le club Golène Évasion accueille à Sainte-Sigolène une manche du Trophée régional des jeunes

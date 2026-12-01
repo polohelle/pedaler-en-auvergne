@@ -9,7 +9,7 @@ commune: Laroquebrou
 departement: '15'
 source_url: https://www.auvergnerhonealpescyclisme.com/attribution-des-epreuves-officielles-2027/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Laroquebrou accueille le championnat régional Auvergne-Rhône-Alpes sur route des élites, hommes

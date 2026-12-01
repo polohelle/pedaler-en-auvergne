@@ -9,7 +9,7 @@ commune: Blanzac
 departement: '43'
 source_url: https://www.auvergnerhonealpescyclisme.com/attribution-des-epreuves-officielles-2027/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Union cycliste Le Puy-en-Velay organise à Blanzac une manche de la Coupe Auvergne-Rhône-Alpes
