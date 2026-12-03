@@ -26,3 +26,9 @@ bénéfices liés aux déplacements à vélo et à pied, notamment pour la sant�
 contributions majeures au bilan du projet. Le trophée a été remis aux présidents du SMTC et
 de la Métropole
 ([actualité du SMTC](https://smtc-clermontmetropole.fr/actualite/remise-du-grand-prix-des-victoires-de-linvestissement-local-2026-pour-le-projet-inspire/)).
+
+**Mise à jour du 3 décembre.** Les aménagements d'InspiRe dans le secteur des Toulaits, à
+Cournon-d'Auvergne, viennent d'être mis en service, annonce
+[Vélo-Cité 63](https://pouet.chapril.org/@velocite63/117715589968330364) photos à l'appui.
+L'association y voit une avancée du schéma cyclable de la Métropole. Aucune annonce
+officielle du SMTC ou de la Ville n'était encore parue à cette date.
