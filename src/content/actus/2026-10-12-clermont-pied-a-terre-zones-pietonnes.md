@@ -85,3 +85,11 @@ ouverte au maire de Clermont-Ferrand, datée de la veille. Après un premier cou
 9 novembre, l'association y renouvelle sa demande de rendez-vous pour discuter des
 effets de l'arrêté du 12 octobre et des alternatives possibles
 ([lettre ouverte](https://www.velocite63.fr/lettre-ouverte-au-maire-de-clermont-ferrand)).
+
+**Un collectif prépare un recours.** Début décembre, des commerçants et des habitants ont créé
+l'association CHOP, « Collectif pour un Hypercentre Ouvert et Partagé ». Elle veut porter et
+financer un recours en urgence pour obtenir la suspension de l'arrêté, et s'exprimer auprès de
+la presse et des élus sur ce seul sujet. Elle recueille des témoignages de cyclistes, des
+photos de rues du centre peu fréquentées et des adhésions, qui financent les frais de
+justice ([site du collectif](https://chop.actionbox.fr)). Le collectif est indépendant de
+Vélo-Cité 63, qui relaie son appel, et de l'appel des commerçants.
