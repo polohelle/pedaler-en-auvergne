@@ -10,7 +10,7 @@ departement: '63'
 organisateur: etoile-cycliste-clermont-ferrand
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163001046/prix-cycliste-daubiere-ec/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Étoile cycliste de Clermont-Ferrand organise le Prix cycliste d'Aubière, une course sur route

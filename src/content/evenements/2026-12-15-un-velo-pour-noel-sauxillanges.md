@@ -10,7 +10,7 @@ departement: '63'
 tarif: Prix libre
 source_url: http://pommesdelune.fr/event/2026/12/15/34341-un-velo-pour-noel
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Atelier Roue Libre de Sauxillanges propose des vélos d'occasion pour enfants et adolescents, à

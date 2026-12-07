@@ -9,7 +9,7 @@ commune: Yzeure
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103023021/yzeure-semi-nocturne-dyzeure-open-23-access-123/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 La Roue d'Or Moulins Yzeure Avermes organise une course sur route en soirée à Yzeure, ouverte aux

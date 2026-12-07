@@ -9,7 +9,7 @@ commune: Chazemais
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103143028/grand-prix-de-chazemais-mini-tour-de-louest-bourbonnais-etape-3/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Dernière étape du Mini Tour de l'Ouest bourbonnais, épreuve jeunes organisée par Montluçon

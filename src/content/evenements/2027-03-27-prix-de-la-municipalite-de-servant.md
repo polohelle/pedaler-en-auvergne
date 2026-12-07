@@ -10,7 +10,7 @@ departement: '63'
 organisateur: etoile-cycliste-clermont-ferrand
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163001044/servant-prix-de-la-municipalite-de-servant-open-123-access-1/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Étoile cycliste de Clermont-Ferrand organise à Servant, dans les Combrailles, une course sur

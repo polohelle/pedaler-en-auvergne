@@ -9,7 +9,7 @@ commune: Marcillat-en-Combraille
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103143021/grand-prix-de-marcillat-mini-tour-de-louest-bourbonnais-etape-1/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Montluçon Cyclisme ouvre à Marcillat-en-Combraille le Mini Tour de l'Ouest bourbonnais, une

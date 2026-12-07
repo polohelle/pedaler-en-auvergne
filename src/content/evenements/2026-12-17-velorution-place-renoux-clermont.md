@@ -9,7 +9,7 @@ commune: Clermont-Ferrand
 departement: '63'
 source_url: http://pommesdelune.fr/event/2026/12/17/34499-velorution
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Vélorution annoncée en début de soirée au départ de la place Hippolyte-Renoux : un rassemblement à vélo pour

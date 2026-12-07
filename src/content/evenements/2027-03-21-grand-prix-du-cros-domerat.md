@@ -9,7 +9,7 @@ commune: Domérat
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103187016/domerat-grand-prix-du-cros-open-123-access-1234/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Classic Jean-Patrick Dubuisson Organisations propose le Grand Prix du Cros, une course sur route

@@ -9,7 +9,7 @@ commune: Drugeac
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115070081/prix-de-drugeac-ec/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club de Mauriac organise le Prix de Drugeac, une journée de courses sur route dans le

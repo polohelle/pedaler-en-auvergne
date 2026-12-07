@@ -9,7 +9,7 @@ commune: Cusset
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103059091/prix-de-la-zone-industrielle-de-cusset-/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Avenir cycliste de Cusset organise une journée de courses sur route dans la zone industrielle de
