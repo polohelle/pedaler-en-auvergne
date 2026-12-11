@@ -1,16 +1,24 @@
 ---
-titre: Vélorution
+titre: Grande vélorution de Noël
 type: velorution
-# Annonce relevée sur l'agenda participatif Pommes de Lune, qui renvoie à l'agenda de Vélo-Cité 63 (non lisible hors navigateur) : organisateur et commune à confirmer. Place Hippolyte-Renoux à Clermont-Ferrand selon la Base Adresse Nationale.
+# Annonce de Vélo-Cité 63 sur son site ; heure de fin non publiée par l'organisateur (20 h selon l'agenda Pommes de Lune).
 debut: '2026-12-17T18:00:00+01:00'
 fin: '2026-12-17T20:00:00+01:00'
 lieu: Place Hippolyte-Renoux
 commune: Clermont-Ferrand
 departement: '63'
-source_url: http://pommesdelune.fr/event/2026/12/17/34499-velorution
+organisateur: velo-cite-63-clermont-ferrand
+tarif: Gratuit, sans inscription
+image:
+  src: /evenements/2026-12-17-velorution-place-renoux-clermont.webp
+  alt: Affiche de la Grande vélorution de Noël de Vélo-Cité 63, jeudi 17 décembre à 18 h, place Hippolyte-Renoux à Clermont-Ferrand, avec un vélo rouge décoré de guirlandes.
+  credit: Vélo-Cité 63
+  source_url: https://www.velocite63.fr/grande-velorution-de-noel
+source_url: https://www.velocite63.fr/grande-velorution-de-noel
 source: agent
 statut: publie
 ---
 
-Vélorution annoncée en début de soirée au départ de la place Hippolyte-Renoux : un rassemblement à vélo pour
-réclamer plus de place pour les cyclistes en ville.
+Vélo-Cité 63 invite à une grande vélorution de Noël, un rassemblement festif à vélo ouvert à toutes
+et à tous. Rendez-vous à 18 h place Hippolyte-Renoux, avec sa lettre au « Maire Noël » pour réclamer
+plus de place pour les cyclistes en ville.
