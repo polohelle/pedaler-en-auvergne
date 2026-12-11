@@ -9,7 +9,7 @@ commune: Saint-Constant-Fournoulès
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115029077/saint-constant-prix-d-ouverture-ec/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club maursois ouvre la saison sur route dans le sud-ouest du Cantal avec le Prix

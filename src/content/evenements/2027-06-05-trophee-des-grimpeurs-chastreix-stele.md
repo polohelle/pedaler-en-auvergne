@@ -10,7 +10,7 @@ departement: '63'
 organisateur: trophee-des-grimpeurs-organisation-riom
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163007001/montee-de-chastreix-sancy/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Deux courses de côte du Trophée des grimpeurs le même jour sur le versant ouest du Sancy :

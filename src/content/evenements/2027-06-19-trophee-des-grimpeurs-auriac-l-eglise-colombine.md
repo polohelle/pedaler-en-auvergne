@@ -10,7 +10,7 @@ departement: '15'
 organisateur: trophee-des-grimpeurs-organisation-riom
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163007009/montee-dauriac-leglise/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Trophée des grimpeurs fait étape dans le Cantal, près de Massiac, avec deux courses de côte le

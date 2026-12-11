@@ -9,7 +9,7 @@ commune: Saint-Paulien
 departement: '43'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4143156028/st-paulien-les-hauts-de-ruessium-open-123/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Union cycliste Le Puy-en-Velay organise les Hauts de Ruessium, une journée de courses sur route à

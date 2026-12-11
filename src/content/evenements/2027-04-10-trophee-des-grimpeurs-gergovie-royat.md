@@ -10,7 +10,7 @@ departement: '63'
 organisateur: trophee-des-grimpeurs-organisation-riom
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163007004/montee-de-gergovie/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Trophée des grimpeurs ouvre sa saison de courses de côte avec deux montées le même jour : le

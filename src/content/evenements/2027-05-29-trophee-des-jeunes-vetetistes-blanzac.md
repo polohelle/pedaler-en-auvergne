@@ -9,7 +9,7 @@ commune: Blanzac
 departement: '43'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4143156008/tdjv-blanzac-ec/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'Union cycliste Le Puy-en-Velay accueille à Blanzac une manche du Trophée départemental des

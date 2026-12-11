@@ -10,7 +10,7 @@ departement: '63'
 organisateur: trophee-des-grimpeurs-organisation-riom
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163007002/montee-de-la-croix-morand/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Trophée des grimpeurs s'attaque à deux cols du massif du Sancy le même jour, la Croix-Morand et

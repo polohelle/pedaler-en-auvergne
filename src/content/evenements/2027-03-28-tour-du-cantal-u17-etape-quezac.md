@@ -9,7 +9,7 @@ commune: Quézac
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115029070/quezac-2eme-etape-du-tour-du-cantal-u17/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club maursois accueille à Quézac la deuxième étape du Tour du Cantal des moins de 17 ans.
