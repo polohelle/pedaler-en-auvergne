@@ -591,6 +591,21 @@ sources:
     dernier_passage: '2026-11-30'
     notes: >-
       Ajoutée le 2026-11-30 (sites des communes, demande de l'administrateur) : pas de flux exploitable ; page d'actualités à parcourir pour les réunions publiques, conseils municipaux, aménagements cyclables et consultations.
+  - nom: Mozac Cyclo Club — organisations
+    url: https://mozac-cyclo-club.jimdofree.com/nos-organisations/
+    type: agenda
+    niveau: local
+    departement: '63'
+    acteur: mozac-cyclo-club
+    fiabilite: haute
+    frequence: hebdomadaire
+    dernier_passage: '2026-12-13'
+    notes: >-
+      Ajoutée le 2026-12-13 à la demande de l'administrateur. Site Jimdo du club, sans flux
+      (le flux de blog /rss/blog répond mais reste vide) : lire les pages « Dodécaudax » (sorties
+      de 200 km mensuelles, dates mises à jour au fil de l'eau), « Nos brevets (BRM) », « La
+      Mozacoise » et « La Pierre Saintemarie ». Source d'origine à préférer à veloderoute.com,
+      dont les dates de Dodécaudax 2026 ne correspondaient pas à celles du club.
   # Sites de communes non retenus au 2026-11-30 : Issoire, Chamalières et Pont-du-Château
   # refusent la lecture automatique (HTTP 418) ; mozac.fr ne répond pas. À consulter à la
   # main ou via les relais (Vélo-Cité 63, médias locaux).
