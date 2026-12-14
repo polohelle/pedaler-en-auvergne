@@ -9,7 +9,7 @@ commune: Riom
 departement: '63'
 source_url: https://pommesdelune.fr/event/2026/12/16/34827-mercredi-du-velo-decembre-2026
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Après-midi vélo en plein air pour les enfants proposé par la Ville de Riom, aux Jardins de la
