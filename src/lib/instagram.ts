@@ -3,6 +3,14 @@
  * diapositives HTML carrées de 1080 × 1080 px, capturées en images par `scripts/instagram.ts`.
  * Rien n'est publié automatiquement : l'administrateur relit le lot et le programme lui-même.
  */
+import {
+  LIBELLES_CATEGORIE_ACTEUR,
+  LIBELLES_DISCIPLINE,
+  LIBELLES_SERVICE,
+  type CategorieActeur,
+  type Discipline,
+  type Service,
+} from '@config/acteurs';
 import { DEPARTEMENTS, type CodeDepartement } from '@config/departements';
 import {
   LIBELLES_PRATIQUE_EVENEMENT,
@@ -10,9 +18,20 @@ import {
   type PratiqueEvenement,
   type TypeEvenement,
 } from '@config/evenements';
-import { SITE } from '@config/site';
-import type { StatutEvenement } from '@config/statuts';
 import {
+  LIBELLES_DIFFICULTE,
+  LIBELLES_FORME,
+  LIBELLES_PRATIQUE_ITINERAIRE,
+  LICENCES,
+  type Difficulte,
+  type Forme,
+  type LicenceTrace,
+  type PratiqueItineraire,
+} from '@config/itineraires';
+import { SITE } from '@config/site';
+import type { StatutActeur, StatutActu, StatutEvenement, StatutItineraire } from '@config/statuts';
+import {
+  formaterDate,
   formaterHeure,
   formaterJourMois,
   formaterPlage,
@@ -20,7 +39,12 @@ import {
   jourCivil,
   pastilleDate,
 } from './dates';
-import { estEvenementVisible } from './publication';
+import {
+  estActeurVisible,
+  estActuVisible,
+  estEvenementVisible,
+  estItineraireVisible,
+} from './publication';
 
 /** Format carré, le même sur Instagram et Facebook. */
 export const LARGEUR_DIAPOSITIVE = 1080;
@@ -284,6 +308,24 @@ body { position: relative; overflow: hidden; font-family: 'Texte', sans-serif; f
 .evenement .image img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: left center; border-radius: 16px; }
 .evenement .image p { font-size: 26px; color: #56626c; }
 .evenement .pied { position: relative; z-index: 1; padding-top: 24px; padding-bottom: 72px; }
+.surtitre { margin-top: 56px; font-size: 36px; font-weight: 700; color: #a8401a; text-transform: uppercase; letter-spacing: 0.08em; }
+.itineraire .titre, .actu .titre, .portrait .titre { margin-top: 12px; font-size: 72px; }
+.itineraire .titre.long, .actu .titre.long, .portrait .titre.long { font-size: 56px; }
+.itineraire .bandeau, .portrait .bandeau { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.carte { margin-top: 24px; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #ffffff; }
+.trace { width: 100%; height: 100%; }
+.trace polyline { fill: none; stroke: #2d6a3e; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.trace circle { fill: #a8401a; stroke: #ffffff; stroke-width: 6; }
+.fiche { margin-top: 40px; display: grid; gap: 18px; font-size: 42px; }
+.fiche div { display: flex; justify-content: space-between; gap: 32px; border-bottom: 2px solid #d6dee3; padding-bottom: 14px; }
+.fiche dt { color: #56626c; }
+.fiche dd { margin: 0; font-weight: 700; text-align: right; }
+.resume { margin-top: 36px; font-size: 40px; line-height: 1.4; }
+.resume.long { font-size: 34px; }
+.commune { margin-top: 16px; font-size: 44px; font-weight: 600; color: #56626c; }
+.offre { margin-top: 36px; padding-left: 1.1em; display: grid; gap: 8px; font-size: 40px; }
+.itineraire .pied, .actu .pied, .portrait .pied { position: relative; z-index: 1; padding-top: 24px; padding-bottom: 72px; gap: 24px; }
+.itineraire .pied span:first-child, .actu .pied span:first-child { font-size: 28px; font-weight: 400; color: #56626c; }
 </style>
 </head>
 <body><div class="diapo ${classe}">${corps}</div>${RELIEF}</body>
@@ -379,4 +421,352 @@ export function carrouselSemaine(
       diapositiveEvenement(evenement, { rang: index + 2, total }, ressources),
     ),
   ];
+}
+
+/* Formats du mercredi et du vendredi (stratégie Instagram) : l'itinéraire de la semaine, puis
+ * une actu ou un portrait d'acteur. Les contenus tournent d'une semaine à l'autre, sans état :
+ * le rang de la semaine suffit à savoir lequel présenter. */
+
+/** Lundi de référence des rotations : la semaine du 5 janvier 2026 porte le rang 0. */
+const LUNDI_REFERENCE = '2026-01-05';
+const SEMAINE_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Rang de la semaine depuis la référence (négatif avant), pour faire tourner les contenus. */
+export function rangSemaine(semaine: Semaine): number {
+  return Math.round((midi(semaine.lundi).getTime() - midi(LUNDI_REFERENCE).getTime()) / SEMAINE_MS);
+}
+
+function modulo(n: number, m: number): number {
+  return ((n % m) + m) % m;
+}
+
+/** Jour de la semaine à préparer : 0 pour le lundi, 2 pour le mercredi, 4 pour le vendredi. */
+export function jourDeLaSemaine(semaine: Semaine, decalage: number): string {
+  return ajouterJours(semaine.lundi, decalage);
+}
+
+const HASHTAG_DEPARTEMENT = {
+  '63': '#PuyDeDome',
+  '03': '#Allier',
+  '15': '#Cantal',
+  '43': '#HauteLoire',
+} as const satisfies Record<CodeDepartement, string>;
+
+function hashtagsLocaux(
+  departement: CodeDepartement | undefined,
+  autres: readonly string[] = [],
+): string {
+  return ['#Velo', HASHTAG_DEPARTEMENT[departement ?? '63'], '#Auvergne', ...autres].join(' ');
+}
+
+const nombre = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+
+export interface PointCarte {
+  lat: number;
+  lon: number;
+}
+
+export interface ItineraireInstagram {
+  slug: string;
+  titre: string;
+  pratique: PratiqueItineraire;
+  difficulte: Difficulte;
+  forme: Forme;
+  balise: boolean;
+  commune: string;
+  departement: CodeDepartement;
+  depart?: string | undefined;
+  auteur: string;
+  licence: LicenceTrace;
+  statut: StatutItineraire;
+  distanceKm: number;
+  deniveleM?: number | undefined;
+  /** Trace simplifiée, un tableau de points par segment. */
+  trace: readonly (readonly PointCarte[])[];
+}
+
+/** Itinéraire de la semaine : les parcours publiés, par ordre de slug, un par semaine à tour de rôle. */
+export function itineraireDeLaSemaine<T extends Pick<ItineraireInstagram, 'slug' | 'statut'>>(
+  itineraires: readonly T[],
+  semaine: Semaine,
+): T | undefined {
+  const visibles = itineraires
+    .filter((itineraire) => estItineraireVisible(itineraire.statut))
+    .toSorted((a, b) => a.slug.localeCompare(b.slug));
+  if (visibles.length === 0) {
+    return undefined;
+  }
+  return visibles[modulo(rangSemaine(semaine), visibles.length)];
+}
+
+/**
+ * Tracé SVG d'une trace, ajusté à la boîte donnée, en projection équirectangulaire autour de
+ * son centre (suffisant à l'échelle d'une balade), avec un point au départ.
+ */
+export function traceSvg(
+  trace: readonly (readonly PointCarte[])[],
+  largeur: number,
+  hauteur: number,
+): string {
+  const points = trace.flat();
+  const premier = points[0];
+  if (premier === undefined) {
+    return '';
+  }
+  const lats = points.map((point) => point.lat);
+  const lons = points.map((point) => point.lon);
+  const k = Math.cos((((Math.min(...lats) + Math.max(...lats)) / 2) * Math.PI) / 180);
+  const xs = lons.map((lon) => lon * k);
+  const ys = lats.map((lat) => -lat);
+  const [xMin, xMax, yMin, yMax] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
+  const marge = 24;
+  const echelle = Math.min(
+    (largeur - 2 * marge) / Math.max(xMax - xMin, 1e-9),
+    (hauteur - 2 * marge) / Math.max(yMax - yMin, 1e-9),
+  );
+  const dx = (largeur - (xMax - xMin) * echelle) / 2;
+  const dy = (hauteur - (yMax - yMin) * echelle) / 2;
+  const projeter = (point: PointCarte): string =>
+    `${String(Math.round(((point.lon * k - xMin) * echelle + dx) * 10) / 10)},${String(
+      Math.round(((-point.lat - yMin) * echelle + dy) * 10) / 10,
+    )}`;
+  const lignes = trace
+    .filter((segment) => segment.length > 1)
+    .map((segment) => `<polyline points="${segment.map(projeter).join(' ')}"/>`)
+    .join('');
+  const [x, y] = projeter(premier).split(',');
+  return `<svg class="trace" viewBox="0 0 ${String(largeur)} ${String(hauteur)}" aria-hidden="true">${lignes}<circle cx="${String(x)}" cy="${String(y)}" r="14"/></svg>`;
+}
+
+function phraseParcours(itineraire: ItineraireInstagram): string {
+  const denivele =
+    itineraire.deniveleM === undefined
+      ? ''
+      : ` et ${nombre.format(itineraire.deniveleM)} m de dénivelé positif`;
+  return `${LIBELLES_PRATIQUE_ITINERAIRE[itineraire.pratique]}, ${LIBELLES_FORME[itineraire.forme].toLowerCase()} de ${nombre.format(itineraire.distanceKm)} km${denivele}, au départ de ${itineraire.commune}.`;
+}
+
+function creditTrace(itineraire: ItineraireInstagram): string {
+  return `Trace : ${itineraire.auteur}, ${LICENCES[itineraire.licence].libelle}`;
+}
+
+/** Légende de l'itinéraire de la semaine. */
+export function legendeItineraire(itineraire: ItineraireInstagram): string {
+  return [
+    `L'itinéraire de la semaine : ${itineraire.titre}.`,
+    '',
+    `${phraseParcours(itineraire)} ${
+      itineraire.balise ? 'Balisé sur le terrain.' : 'Non balisé : suivez la trace GPX.'
+    } Difficulté : ${LIBELLES_DIFFICULTE[itineraire.difficulte].toLowerCase()}.`,
+    `${creditTrace(itineraire)}.`,
+    '',
+    'Carte et trace GPX sur le site : lien en bio.',
+    '',
+    hashtagsLocaux(itineraire.departement, [HASHTAGS_PRATIQUE[itineraire.pratique]]),
+  ].join('\n');
+}
+
+/** Carrousel de l'itinéraire : la carte de la trace, puis la fiche du parcours. */
+export function carrouselItineraire(
+  itineraire: ItineraireInstagram,
+  ressources: Ressources,
+): string[] {
+  const etiquettes = [
+    LIBELLES_PRATIQUE_ITINERAIRE[itineraire.pratique],
+    LIBELLES_DIFFICULTE[itineraire.difficulte],
+  ]
+    .map((libelle) => `<span class="etiquette">${echapperHtml(libelle)}</span>`)
+    .join('');
+  const classesTitre = ['titre', ...(itineraire.titre.length > 40 ? ['long'] : [])].join(' ');
+  const carte = page(
+    ressources,
+    'itineraire',
+    `${marque(ressources)}
+<p class="surtitre">L'itinéraire de la semaine</p>
+<h1 class="${classesTitre}">${echapperHtml(itineraire.titre)}</h1>
+<div class="bandeau">${etiquettes}</div>
+<div class="carte">${traceSvg(itineraire.trace, 920, 520)}</div>
+<div class="pied"><span>${echapperHtml(creditTrace(itineraire))}</span><span>1/2</span></div>`,
+  );
+  const lignes: [string, string][] = [
+    ['Distance', `${nombre.format(itineraire.distanceKm)} km`],
+    ...(itineraire.deniveleM === undefined
+      ? []
+      : ([['Dénivelé positif', `${nombre.format(itineraire.deniveleM)} m`]] as [string, string][])),
+    ['Forme', LIBELLES_FORME[itineraire.forme]],
+    [
+      'Départ',
+      itineraire.depart === undefined
+        ? itineraire.commune
+        : `${itineraire.depart}, ${itineraire.commune}`,
+    ],
+    ['Balisage', itineraire.balise ? 'Balisé sur le terrain' : 'Non balisé, suivre la trace'],
+  ];
+  const fiche = page(
+    ressources,
+    'itineraire',
+    `${marque(ressources)}
+<p class="surtitre">L'itinéraire de la semaine</p>
+<h1 class="${classesTitre}">${echapperHtml(itineraire.titre)}</h1>
+<dl class="fiche">${lignes
+      .map(
+        ([terme, valeur]) =>
+          `<div><dt>${echapperHtml(terme)}</dt><dd>${echapperHtml(valeur)}</dd></div>`,
+      )
+      .join('')}</dl>
+<div class="pied"><span>Trace GPX sur ${SITE_AFFICHE}</span><span>2/2</span></div>`,
+  );
+  return [carte, fiche];
+}
+
+export interface ActuInstagram {
+  slug: string;
+  titre: string;
+  /** Jour civil `AAAA-MM-JJ`. */
+  date: string;
+  resume: string;
+  departement?: CodeDepartement | undefined;
+  source_nom?: string | undefined;
+  statut: StatutActu;
+}
+
+export interface ActeurInstagram {
+  slug: string;
+  nom: string;
+  categories: readonly CategorieActeur[];
+  commune: string;
+  departement: CodeDepartement;
+  services?: readonly Service[] | undefined;
+  disciplines?: readonly Discipline[] | undefined;
+  statut: StatutActeur;
+  /** Compte Instagram de la structure (« @… »), d'après sa fiche. */
+  compte?: string | undefined;
+}
+
+export type PublicationVendredi =
+  { format: 'actu'; actu: ActuInstagram } | { format: 'portrait'; acteur: ActeurInstagram };
+
+/** Une actu est reprise le vendredi si elle a paru dans les 14 jours qui le précèdent. */
+export const FRAICHEUR_ACTU_JOURS = 14;
+
+/** Empreinte FNV-1a d'un slug : un ordre mêlé mais stable, pour varier catégories et communes. */
+function empreinte(texte: string): number {
+  let valeur = 0x811c9dc5;
+  for (const caractere of texte) {
+    valeur ^= caractere.codePointAt(0) ?? 0;
+    valeur = Math.imul(valeur, 0x01000193) >>> 0;
+  }
+  return valeur;
+}
+
+/**
+ * Publication du vendredi : une semaine sur deux l'actu la plus récente des 14 derniers jours,
+ * l'autre un portrait d'acteur. Sans actu récente, c'est un portrait ; sans acteur, l'actu.
+ * Les portraits suivent un ordre mêlé et stable, pour tourner entre catégories et communes.
+ */
+export function publicationDuVendredi(
+  actus: readonly ActuInstagram[],
+  acteurs: readonly ActeurInstagram[],
+  semaine: Semaine,
+): PublicationVendredi | undefined {
+  const vendredi = jourDeLaSemaine(semaine, 4);
+  const depuis = ajouterJours(vendredi, -FRAICHEUR_ACTU_JOURS);
+  const actu = actus
+    .filter((a) => estActuVisible(a.statut) && a.date > depuis && a.date <= vendredi)
+    .toSorted((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))[0];
+  const visibles = acteurs
+    .filter((a) => estActeurVisible(a.statut))
+    .toSorted((a, b) => empreinte(a.slug) - empreinte(b.slug) || a.slug.localeCompare(b.slug));
+  const rang = rangSemaine(semaine);
+  const acteur =
+    visibles.length === 0 ? undefined : visibles[modulo(Math.floor(rang / 2), visibles.length)];
+  if (actu !== undefined && (modulo(rang, 2) === 0 || acteur === undefined)) {
+    return { format: 'actu', actu };
+  }
+  return acteur === undefined ? undefined : { format: 'portrait', acteur };
+}
+
+/** Légende de l'actu du vendredi : titre, résumé, source, renvoi au site. */
+export function legendeActu(actu: ActuInstagram): string {
+  return [
+    actu.titre,
+    '',
+    actu.resume.replace(/\s+/g, ' ').trim(),
+    ...(actu.source_nom === undefined ? [] : ['', `Source : ${actu.source_nom}.`]),
+    '',
+    'Détails sur le site : lien en bio.',
+    '',
+    hashtagsLocaux(actu.departement),
+  ].join('\n');
+}
+
+/** Post de l'actu du vendredi : une seule image. */
+export function diapositiveActu(actu: ActuInstagram, ressources: Ressources): string {
+  const date = formaterDate(midi(actu.date));
+  const resume = actu.resume.replace(/\s+/g, ' ').trim();
+  const classesTitre = ['titre', ...(actu.titre.length > 60 ? ['long'] : [])].join(' ');
+  return page(
+    ressources,
+    'actu',
+    `${marque(ressources)}
+<p class="surtitre">L'actu vélo · ${echapperHtml(date)}</p>
+<h1 class="${classesTitre}">${echapperHtml(actu.titre)}</h1>
+<p class="resume${resume.length > 280 ? ' long' : ''}">${echapperHtml(resume)}</p>
+<div class="pied"><span>${actu.source_nom === undefined ? '' : `Source : ${echapperHtml(actu.source_nom)}`}</span><span>${SITE_AFFICHE}</span></div>`,
+  );
+}
+
+function listeMinuscule(libelles: readonly string[]): string {
+  const elements = libelles.map((libelle, index) =>
+    index === 0 ? libelle : libelle.toLowerCase(),
+  );
+  const dernier = elements.pop();
+  return elements.length === 0 ? (dernier ?? '') : `${elements.join(', ')} et ${String(dernier)}`;
+}
+
+/** Légende du portrait : ce qu'est la structure, ce qu'on y trouve, renvoi à sa fiche. */
+export function legendePortrait(acteur: ActeurInstagram): string {
+  const categories = listeMinuscule(acteur.categories.map((c) => LIBELLES_CATEGORIE_ACTEUR[c]));
+  const offre =
+    acteur.services !== undefined && acteur.services.length > 0
+      ? `On y trouve : ${listeMinuscule(acteur.services.map((s) => LIBELLES_SERVICE[s])).toLowerCase()}.`
+      : acteur.disciplines !== undefined && acteur.disciplines.length > 0
+        ? `Disciplines : ${acteur.disciplines.map((d) => LIBELLES_DISCIPLINE[d]).join(', ')}.`
+        : undefined;
+  return [
+    `Les acteurs du vélo : ${acteur.nom}${acteur.compte === undefined ? '' : ` ${acteur.compte}`}, à ${acteur.commune}.`,
+    '',
+    `${categories}.${offre === undefined ? '' : ` ${offre}`}`,
+    'Adresse, horaires et contact sur sa fiche : lien en bio.',
+    '',
+    hashtagsLocaux(acteur.departement),
+  ].join('\n');
+}
+
+/** Post du portrait d'acteur : une seule image, sans logo (son usage sur Instagram n'est pas couvert). */
+export function diapositivePortrait(acteur: ActeurInstagram, ressources: Ressources): string {
+  const etiquettes = acteur.categories
+    .map((c) => `<span class="etiquette">${echapperHtml(LIBELLES_CATEGORIE_ACTEUR[c])}</span>`)
+    .join('');
+  const offre = [
+    ...(acteur.services ?? []).map((s) => LIBELLES_SERVICE[s]),
+    ...(acteur.disciplines ?? []).map((d) => LIBELLES_DISCIPLINE[d]),
+  ].slice(0, 6);
+  const classesTitre = ['titre', ...(acteur.nom.length > 40 ? ['long'] : [])].join(' ');
+  return page(
+    ressources,
+    'portrait',
+    `${marque(ressources)}
+<p class="surtitre">Les acteurs du vélo</p>
+<h1 class="${classesTitre}">${echapperHtml(acteur.nom)}</h1>
+<p class="commune">${echapperHtml(acteur.commune)}</p>
+<div class="bandeau">${etiquettes}</div>
+${offre.length === 0 ? '' : `<ul class="offre">${offre.map((o) => `<li>${echapperHtml(o)}</li>`).join('')}</ul>`}
+<div class="pied"><span>Sa fiche sur ${SITE_AFFICHE}</span></div>`,
+  );
 }
