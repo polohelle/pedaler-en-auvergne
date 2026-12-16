@@ -1,18 +1,19 @@
 ---
 titre: Mercredi du vélo spécial enfants
 type: formation
-# Organisateur : Ville de Riom (événement Facebook), sans fiche dans l'annuaire. Horaires de la page Pommes de Lune (14 h-17 h) ; son agenda iCal indique 16 h. Type choisi d'après les Mercredis du vélo 2025 de la Ville (initiation, parcours, sensibilisation), contenu de cette édition non détaillé.
+# Annonce de Vélo-Cité 63 sur Mastodon : édition organisée avec la direction des sports de la Ville de Riom, horaires 14 h-17 h confirmés.
 debut: '2026-12-16T14:00:00+01:00'
 fin: '2026-12-16T17:00:00+01:00'
 lieu: Jardins de la Culture, 2 faubourg de la Bade
 commune: Riom
 departement: '63'
-source_url: https://pommesdelune.fr/event/2026/12/16/34827-mercredi-du-velo-decembre-2026
+organisateur: velo-cite-63-clermont-ferrand
+source_url: https://pouet.chapril.org/@velocite63/117790097514509001
 source: agent
 statut: publie
 ---
 
-Après-midi vélo en plein air pour les enfants proposé par la Ville de Riom, aux Jardins de la
-Culture, près des écoles d'art et de musique. Les précédents Mercredis du vélo de la Ville
-mêlaient initiation, petit parcours et sensibilisation à la pratique ; le programme précis de
-cette édition n'est pas publié.
+Après-midi vélo pour les enfants aux Jardins de la Culture, près des écoles d'art et de
+musique. Vélo-Cité 63 organise cette édition des Mercredis du vélo avec la direction des
+sports de la Ville de Riom : des parcours de maniabilité sont installés dans le parc pour que
+les enfants s'y essaient.
