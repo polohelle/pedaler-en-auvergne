@@ -10,7 +10,7 @@ commune: Saint-Illide
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115141041/1ere-etape-du-tour-du-cantal-u17/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Sprinter Club aurillacois organise trois étapes du Tour du Cantal des moins de 17 ans

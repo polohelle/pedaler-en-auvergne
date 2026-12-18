@@ -9,7 +9,7 @@ commune: Aurillac
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115141050/sur-les-routes-dantonin-magne/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Course sur route organisée par le Sprinter Club aurillacois en hommage à Antonin Magne,

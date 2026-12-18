@@ -10,7 +10,7 @@ commune: Laveissière
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115014058/lioran-dh-cup/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Week-end de VTT de descente sur les pistes de la station du Lioran, organisé par le Vélo Club

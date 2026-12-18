@@ -10,7 +10,7 @@ commune: Salers
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115060104/la-pastourelle/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 L'ACV aurillacois organise à Salers la Pastourelle, un week-end de VTT cross-country : course

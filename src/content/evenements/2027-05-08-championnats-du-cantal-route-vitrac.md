@@ -9,7 +9,7 @@ commune: Vitrac
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115072048/championnats-du-cantal-/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club Sansac-Arpajon organise à Vitrac les championnats départementaux du Cantal sur

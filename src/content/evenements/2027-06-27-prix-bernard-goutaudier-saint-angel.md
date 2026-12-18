@@ -9,7 +9,7 @@ commune: Saint-Angel
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103187019/saint-angel-prix-bernard-goutaudier-/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Course sur route à Saint-Angel, près de Montluçon, en souvenir de Bernard Goutaudier. Deux

@@ -10,7 +10,7 @@ departement: '63'
 organisateur: velo-sport-gerzatois
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163051065/prix-de-la-ville-de-gerzat/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Course sur route organisée par le Vélo Sport gerzatois dans les rues de Gerzat. Engagements sur

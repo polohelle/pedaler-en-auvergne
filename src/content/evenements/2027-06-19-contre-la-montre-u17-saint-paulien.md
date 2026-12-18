@@ -9,7 +9,7 @@ commune: Saint-Paulien
 departement: '43'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4143156035/st-paulien-les-hauts-de-ruessium-u-17-h-cdf-departement-clm/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 La veille des Hauts de Ruessium, l'Union cycliste Le Puy-en-Velay organise à Saint-Paulien un

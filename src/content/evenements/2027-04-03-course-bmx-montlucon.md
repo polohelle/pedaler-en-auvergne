@@ -8,7 +8,7 @@ commune: Montluçon
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103005008/montlucon-bmx/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le club Montluçon BMX accueille une course régionale de BMX race sur sa piste. Engagements

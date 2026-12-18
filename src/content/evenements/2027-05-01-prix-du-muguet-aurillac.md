@@ -9,7 +9,7 @@ commune: Aurillac
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115141044/prix-du-muguet/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Course sur route du 1er mai organisée par le Sprinter Club aurillacois à Aurillac.

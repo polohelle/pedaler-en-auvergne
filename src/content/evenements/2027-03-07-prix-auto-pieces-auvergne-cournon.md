@@ -10,7 +10,7 @@ departement: '63'
 organisateur: velo-club-cournon-d-auvergne
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163048050/cournon-prix-auto-pieces-auvergne-open-23access/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club de Cournon-d'Auvergne ouvre la saison sur route avec une journée de courses à

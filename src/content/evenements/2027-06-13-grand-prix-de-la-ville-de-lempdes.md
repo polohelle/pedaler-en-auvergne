@@ -10,7 +10,7 @@ departement: '63'
 organisateur: velo-club-cournon-d-auvergne
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163048041/8eme-grand-prix-de-la-ville-lempdes-open-23access-1234/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Huitième Grand Prix de la ville de Lempdes, organisé par le Vélo Club de Cournon-d'Auvergne :

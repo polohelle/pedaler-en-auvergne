@@ -9,7 +9,7 @@ commune: Gannat
 departement: '03'
 source_url: https://www.paris-nice.fr/fr/parcours-general
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 La course professionnelle Paris-Nice, disputée du 7 au 14 mars 2027, termine sa quatrième
