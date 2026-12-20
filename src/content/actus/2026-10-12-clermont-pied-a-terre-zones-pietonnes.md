@@ -93,3 +93,9 @@ la presse et des élus sur ce seul sujet. Elle recueille des témoignages de cyc
 photos de rues du centre peu fréquentées et des adhésions, qui financent les frais de
 justice ([site du collectif](https://chop.actionbox.fr)). Le collectif est indépendant de
 Vélo-Cité 63, qui relaie son appel, et de l'appel des commerçants.
+
+**Une vélorution de Noël très suivie.** Le 17 décembre, la vélorution de Noël organisée par
+Vélo-Cité 63 contre l'arrêté a réuni plus de 210 participants malgré la pluie, selon
+l'association. C'est trois à quatre fois plus que lors des éditions
+habituelles, d'après elle
+([message de Vélo-Cité 63](https://pouet.chapril.org/@velocite63/117814439953363222)).
