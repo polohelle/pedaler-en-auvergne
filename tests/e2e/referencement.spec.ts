@@ -46,6 +46,16 @@ test('l’événement annulé est signalé comme tel', async ({ page }) => {
   expect((await donneesStructurees(page)).eventStatus).toBe('https://schema.org/EventCancelled');
 });
 
+test('les questions fréquentes décrivent une FAQPage fidèle à la page', async ({ page }) => {
+  await page.goto('/questions/');
+  const donnees = await donneesStructurees(page);
+  expect(donnees['@type']).toBe('FAQPage');
+  const questions = donnees.mainEntity as { name: string }[];
+  const titres = await page.locator('.questions h2').allTextContents();
+  expect(titres.length).toBeGreaterThan(0);
+  expect(questions.map((q) => q.name)).toEqual(titres);
+});
+
 test('la fiche acteur décrit la structure et son adresse', async ({ page }) => {
   await page.goto('/annuaire/velo-test-riom/');
   const donnees = await donneesStructurees(page);

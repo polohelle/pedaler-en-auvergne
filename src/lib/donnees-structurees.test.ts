@@ -12,6 +12,7 @@ import {
   donneesActeur,
   donneesActu,
   donneesEvenement,
+  donneesQuestions,
   donneesSite,
   serialiserJsonLd,
   typeActeur,
@@ -154,5 +155,22 @@ describe('donneesActu', () => {
       donneesActu(schemaActu.parse(breve()), { url: 'x', image: 'https://p.example/i.webp' }, site)
         .image,
     ).toEqual(['https://p.example/i.webp']);
+  });
+});
+
+describe('donneesQuestions', () => {
+  it('décrit une FAQPage avec chaque question et sa réponse', () => {
+    const donnees = donneesQuestions(
+      [{ question: 'Où réparer son vélo ?', reponse: 'Dans un atelier.' }],
+      { url: 'https://pedalerenauvergne.fr/questions/' },
+    );
+    expect(donnees['@type']).toBe('FAQPage');
+    expect(donnees.mainEntity).toEqual([
+      {
+        '@type': 'Question',
+        name: 'Où réparer son vélo ?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Dans un atelier.' },
+      },
+    ]);
   });
 });

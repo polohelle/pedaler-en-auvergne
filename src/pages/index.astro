@@ -84,7 +84,7 @@ import { PHOTOS, PHOTOS_SAISON } from '@config/photos';
         <p class="bandeau__actions">
           <a class="bouton" href="/annuaire/">
             <Icone nom="annuaire" />
-            Trouver un acteur
+            Trouver un réparateur, un club
           </a>
           <a class="bouton bouton-contour" href="/agenda/">
             <Icone nom="agenda" />
@@ -226,7 +226,8 @@ import { PHOTOS, PHOTOS_SAISON } from '@config/photos';
         ) : (
           <a href={`mailto:${EDITEUR.email}`}>Écrivez-moi</a>
         )}
-        , je réponds. <a href="/a-propos/">Mes règles du jeu</a>.
+        , je réponds. <a href="/a-propos/">Mes règles du jeu</a> ·{' '}
+        <a href="/questions/">Questions fréquentes</a>.
       </p>
     </div>
   </section>

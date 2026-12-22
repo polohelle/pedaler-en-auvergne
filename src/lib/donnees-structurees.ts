@@ -165,3 +165,21 @@ export function donneesActu(
     publisher: editeur,
   } satisfies DonneesStructurees;
 }
+
+/** Page des questions fréquentes : chaque question et sa réponse, telles qu'affichées. */
+export function donneesQuestions(
+  questions: readonly { question: string; reponse: string }[],
+  page: { url: string },
+) {
+  return {
+    '@context': CONTEXTE,
+    '@type': 'FAQPage',
+    url: page.url,
+    inLanguage: 'fr-FR',
+    mainEntity: questions.map(({ question, reponse }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: reponse },
+    })),
+  } satisfies DonneesStructurees;
+}

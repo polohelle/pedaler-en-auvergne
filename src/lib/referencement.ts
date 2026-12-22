@@ -2,7 +2,9 @@
  * Référencement : pages proposées aux moteurs de recherche et plan du site (sitemap.xml).
  * Une page non indexable porte `noindex` et n'entre pas dans le plan du site.
  */
+import { lieuPedaler } from './communes';
 import { echapperXml } from './rss';
+import { slugifier } from './slug';
 
 /**
  * Pages sans intérêt hors du parcours d'un visiteur : retour d'un formulaire, page de secours
@@ -51,4 +53,13 @@ export function genererPlanDuSite(chemins: readonly string[], site: string | URL
     '</urlset>',
     '',
   ].join('\n');
+}
+
+/**
+ * Titre d'une fiche pour les moteurs : la recherche locale tape « réparation vélo Riom », le
+ * titre nomme donc la commune (ADR 0047), sauf s'il la contient déjà.
+ */
+export function titreLocal(titre: string, commune: string): string {
+  if (slugifier(titre).includes(slugifier(commune))) return titre;
+  return `${titre} ${lieuPedaler(commune)}`;
 }

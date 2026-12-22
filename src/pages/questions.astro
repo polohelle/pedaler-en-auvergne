@@ -1,0 +1,93 @@
+---
+import TetePage from '@components/TetePage.astro';
+import Base from '@layouts/Base.astro';
+import { donneesQuestions } from '@lib/donnees-structurees';
+import { comptesQuestions, questionsFrequentes } from '@lib/questions';
+import { urlAbsolue } from '@lib/referencement';
+import { acteursPublies, evenementsAVenir, itinerairesPublies } from '@services/contenus';
+
+const questions = questionsFrequentes(
+  comptesQuestions({
+    acteurs: (await acteursPublies()).map((a) => a.data),
+    evenementsAVenir: (await evenementsAVenir()).map((e) => e.data),
+    parcours: (await itinerairesPublies()).length,
+  }),
+);
+const donnees = donneesQuestions(questions, {
+  url: urlAbsolue(Astro.url.pathname, Astro.site ?? Astro.url),
+});
+---
+
+<Base
+  titre="Questions fréquentes sur le vélo en Auvergne"
+  description="Où faire réparer son vélo, trouver une sortie en groupe, apprendre, acheter d'occasion ou choisir un parcours en Auvergne : les réponses, et où chercher."
+  {donnees}
+>
+  <TetePage titre="Questions fréquentes">
+    <p class="texte">
+      Les questions que l'on se pose au moment de chercher un atelier, une sortie ou un parcours, et
+      la rubrique du site qui y répond.
+    </p>
+  </TetePage>
+
+  <nav class="sommaire" aria-labelledby="titre-sommaire">
+    <h2 id="titre-sommaire" class="discret">
+      Sommaire
+    </h2>
+    <ul>
+      {questions.map(({ id, question }) => (
+        <li>
+          <a href={`#${id}`}>{question}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="texte questions">
+    {questions.map(({ id, question, reponse, liens }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{question}</h2>
+        <p>{reponse}</p>
+        <ul class="liste-simple liens">
+          {liens.map(({ texte, href }) => (
+            <li>
+              <a class="lien-fleche" href={href}>
+                {texte}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .sommaire {
+    max-width: var(--largeur-texte);
+    margin-block: var(--espace-4);
+  }
+
+  .sommaire h2 {
+    margin-block: 0 var(--espace-1);
+    font-size: 1rem;
+  }
+
+  .questions section {
+    margin-block-end: var(--espace-4);
+    padding-block-start: var(--espace-3);
+    border-block-start: 1px solid var(--couleur-bordure);
+  }
+
+  .questions h2 {
+    margin-block: 0 var(--espace-2);
+    font-size: 1.25rem;
+    scroll-margin-block-start: var(--espace-4);
+  }
+
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1) var(--espace-4);
+  }
+</style>

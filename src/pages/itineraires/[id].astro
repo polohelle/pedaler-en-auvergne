@@ -12,6 +12,7 @@ import TetePage from '@components/TetePage.astro';
 import Vignette from '@components/Vignette.astro';
 import Base from '@layouts/Base.astro';
 import { formaterDenivele, formaterDistance } from '@lib/itineraires';
+import { titreLocal } from '@lib/referencement';
 import { acteursPublies, itinerairesPublies } from '@services/contenus';
 
 export const getStaticPaths = (async () => {
@@ -33,7 +34,7 @@ const pratique = LIBELLES_PRATIQUE_ITINERAIRE[data.pratique];
 ---
 
 <Base
-  titre={data.titre}
+  titre={titreLocal(data.titre, data.commune)}
   description={`${data.titre} : ${pratique.toLowerCase()}, ${formaterDistance(mesures.distanceKm)} au départ de ${data.commune}.`}
 >
   <article>
