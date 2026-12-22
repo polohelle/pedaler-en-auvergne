@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
   EVENEMENTS_PAR_CARROUSEL,
+  carrouselItineraire,
   carrouselSemaine,
+  diapositiveActu,
+  diapositivePortrait,
+  itineraireDeLaSemaine,
+  legendeActu,
+  legendeItineraire,
+  legendePortrait,
+  publicationDuVendredi,
+  rangSemaine,
+  traceSvg,
+  type ActeurInstagram,
+  type ActuInstagram,
+  type ItineraireInstagram,
   compteInstagram,
   diapositiveEvenement,
   echapperHtml,
@@ -249,5 +262,243 @@ describe('carrouselSemaine', () => {
 
   it('refuse une semaine vide', () => {
     expect(() => carrouselSemaine([], semaine, ressources)).toThrow(RangeError);
+  });
+});
+
+describe('rangSemaine', () => {
+  it('compte les semaines depuis le lundi 5 janvier 2026', () => {
+    expect(rangSemaine({ lundi: '2026-01-05', dimanche: '2026-01-11' })).toBe(0);
+    expect(rangSemaine(semaine)).toBe(44);
+    expect(rangSemaine({ lundi: '2025-12-29', dimanche: '2026-01-04' })).toBe(-1);
+  });
+
+  it('ne dépend pas de l’heure d’été', () => {
+    expect(rangSemaine(semaineDe('2026-03-30'))).toBe(12);
+  });
+});
+
+function itineraire(champs: Partial<ItineraireInstagram> = {}): ItineraireInstagram {
+  return {
+    slug: 'boucle-des-domes',
+    titre: 'La boucle des Dômes',
+    pratique: 'route',
+    difficulte: 'difficile',
+    forme: 'boucle',
+    balise: false,
+    commune: 'Chapdes-Beaufort',
+    departement: '63',
+    auteur: 'contributeurs OpenStreetMap',
+    licence: 'odbl',
+    statut: 'publie',
+    distanceKm: 62.4,
+    deniveleM: 1150,
+    trace: [
+      [
+        { lat: 45.8, lon: 2.9 },
+        { lat: 45.85, lon: 2.95 },
+        { lat: 45.8, lon: 3.0 },
+      ],
+    ],
+    ...champs,
+  };
+}
+
+describe('itineraireDeLaSemaine', () => {
+  const liste = [
+    itineraire({ slug: 'c' }),
+    itineraire({ slug: 'a' }),
+    itineraire({ slug: 'brouillon', statut: 'brouillon' }),
+    itineraire({ slug: 'b' }),
+  ];
+
+  it('fait tourner les itinéraires publiés, par ordre de slug', () => {
+    const slugs = [0, 1, 2, 3].map(
+      (decalage) =>
+        itineraireDeLaSemaine(
+          liste,
+          semaineDe(`2026-01-${String(5 + 7 * decalage).padStart(2, '0')}`),
+        )?.slug,
+    );
+    expect(slugs).toEqual(['a', 'b', 'c', 'a']);
+  });
+
+  it('ne retient rien sans itinéraire publié', () => {
+    expect(itineraireDeLaSemaine([itineraire({ statut: 'brouillon' })], semaine)).toBeUndefined();
+  });
+});
+
+describe('traceSvg', () => {
+  it('trace chaque segment dans la boîte et marque le départ', () => {
+    const svg = traceSvg(itineraire().trace, 900, 500);
+    expect(svg).toContain('viewBox="0 0 900 500"');
+    expect(svg.match(/<polyline/g)).toHaveLength(1);
+    expect(svg).toContain('<circle');
+    const nombres = [...svg.matchAll(/points="([^"]+)"/g)]
+      .flatMap((m) => (m[1] ?? '').split(/[ ,]/))
+      .map(Number);
+    expect(Math.min(...nombres)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...nombres)).toBeLessThanOrEqual(900);
+  });
+
+  it('ne dessine rien sans point', () => {
+    expect(traceSvg([], 900, 500)).toBe('');
+  });
+});
+
+describe('légende et carrousel de l’itinéraire', () => {
+  it('donne le parcours, le balisage, le crédit de la trace et les hashtags', () => {
+    const legende = legendeItineraire(itineraire());
+    expect(legende).toContain("L'itinéraire de la semaine : La boucle des Dômes.");
+    expect(legende).toContain('Route, boucle de 62,4 km et 1\u202f150 m de dénivelé positif');
+    expect(legende).toContain('Non balisé : suivez la trace GPX.');
+    expect(legende).toContain('Trace : contributeurs OpenStreetMap, ODbL 1.0.');
+    expect(legende).toContain('#Velo #PuyDeDome #Auvergne #VeloRoute');
+  });
+
+  it('omet le dénivelé inconnu et suit le département', () => {
+    const legende = legendeItineraire(
+      itineraire({ deniveleM: undefined, balise: true, departement: '15' }),
+    );
+    expect(legende).not.toContain('dénivelé');
+    expect(legende).toContain('Balisé sur le terrain.');
+    expect(legende).toContain('#Cantal');
+  });
+
+  it('fait deux diapositives : la carte puis la fiche', () => {
+    const [carte, fiche] = carrouselItineraire(
+      itineraire({ titre: 'Une <boucle> au nom bien trop long pour tenir', depart: 'Place' }),
+      ressources,
+    );
+    expect(carte).toContain('<svg class="trace"');
+    expect(carte).toContain('&lt;boucle&gt;');
+    expect(carte).toContain('titre long');
+    expect(fiche).toContain('Place, Chapdes-Beaufort');
+    expect(fiche).toContain('2/2');
+  });
+});
+
+function actu(champs: Partial<ActuInstagram> = {}): ActuInstagram {
+  return {
+    slug: '2026-11-10-piste',
+    titre: 'Une piste livrée',
+    date: '2026-11-10',
+    resume: 'Le Département a livré\n  une piste cyclable.',
+    departement: '63',
+    source_nom: 'Vélo-Cité 63',
+    statut: 'publie',
+    ...champs,
+  };
+}
+
+function acteur(champs: Partial<ActeurInstagram> = {}): ActeurInstagram {
+  return {
+    slug: 'atelier',
+    nom: "L'atelier",
+    categories: ['atelier-participatif', 'reparateur'],
+    commune: 'Clermont-Ferrand',
+    departement: '63',
+    services: ['auto-reparation', 'occasion'],
+    statut: 'publie',
+    ...champs,
+  };
+}
+
+describe('publicationDuVendredi', () => {
+  const paire = semaineDe('2026-11-16'); // rang 45, impair
+  const impaire = semaine; // rang 44, pair
+
+  it('publie l’actu récente les semaines paires, un portrait les autres', () => {
+    expect(publicationDuVendredi([actu()], [acteur()], impaire)).toEqual({
+      format: 'actu',
+      actu: actu(),
+    });
+    expect(publicationDuVendredi([actu({ date: '2026-11-16' })], [acteur()], paire)).toEqual({
+      format: 'portrait',
+      acteur: acteur(),
+    });
+  });
+
+  it('prend l’actu la plus récente des 14 jours avant le vendredi', () => {
+    const resultat = publicationDuVendredi(
+      [
+        actu({ slug: 'vieille', date: '2026-10-30' }),
+        actu({ slug: 'recente', date: '2026-11-12' }),
+        actu({ slug: 'future', date: '2026-11-14' }),
+        actu({ slug: 'brouillon', date: '2026-11-13', statut: 'brouillon' }),
+      ],
+      [],
+      impaire,
+    );
+    expect(resultat?.format === 'actu' && resultat.actu.slug).toBe('recente');
+  });
+
+  it('se rabat sur un portrait sans actu récente, et sur l’actu sans acteur', () => {
+    expect(publicationDuVendredi([actu({ date: '2026-10-01' })], [acteur()], impaire)?.format).toBe(
+      'portrait',
+    );
+    expect(publicationDuVendredi([actu({ date: '2026-11-11' })], [], paire)?.format).toBe('actu');
+    expect(publicationDuVendredi([], [acteur({ statut: 'brouillon' })], paire)).toBeUndefined();
+  });
+
+  it('fait tourner tous les acteurs publiés, une semaine de portrait sur deux', () => {
+    const acteurs = ['a', 'b', 'c'].map((slug) => acteur({ slug }));
+    const vus = new Set(
+      [0, 2, 4].map((rang) => {
+        const lundi = new Date(Date.UTC(2026, 0, 5 + 7 * (rang + 1)));
+        const resultat = publicationDuVendredi(
+          [],
+          acteurs,
+          semaineDe(lundi.toISOString().slice(0, 10)),
+        );
+        return resultat?.format === 'portrait' ? resultat.acteur.slug : undefined;
+      }),
+    );
+    expect(vus).toEqual(new Set(['a', 'b', 'c']));
+  });
+});
+
+describe('actu et portrait du vendredi', () => {
+  it('légende l’actu avec son résumé et sa source', () => {
+    const legende = legendeActu(actu());
+    expect(legende).toContain('Une piste livrée\n\nLe Département a livré une piste cyclable.');
+    expect(legende).toContain('Source : Vélo-Cité 63.');
+    expect(legendeActu(actu({ source_nom: undefined, departement: undefined }))).not.toContain(
+      'Source',
+    );
+  });
+
+  it('met l’actu en image, date et source comprises', () => {
+    const html = diapositiveActu(actu({ resume: 'x'.repeat(300) }), ressources);
+    expect(html).toContain('mardi 10 novembre 2026');
+    expect(html).toContain('resume long');
+    expect(html).toContain('Source : Vélo-Cité 63');
+  });
+
+  it('légende le portrait avec ses catégories, son offre et son compte', () => {
+    const legende = legendePortrait(acteur({ compte: '@atelier' }));
+    expect(legende).toContain("Les acteurs du vélo : L'atelier @atelier, à Clermont-Ferrand.");
+    expect(legende).toContain(
+      "Atelier participatif et réparateur. On y trouve : atelier d'auto-réparation et vélos d'occasion.",
+    );
+    expect(
+      legendePortrait(
+        acteur({
+          categories: ['club-sportif'],
+          services: undefined,
+          disciplines: ['vtt', 'route'],
+        }),
+      ),
+    ).toContain('Club sportif. Disciplines : VTT, Route.');
+    expect(legendePortrait(acteur({ services: [] }))).not.toContain('On y trouve');
+  });
+
+  it('met le portrait en image, sans logo', () => {
+    const html = diapositivePortrait(acteur({ disciplines: ['bmx'] }), ressources);
+    expect(html).toContain('Atelier participatif');
+    expect(html).toContain('<ul class="offre">');
+    expect(html).not.toContain('<img');
+    expect(diapositivePortrait(acteur({ services: undefined }), ressources)).not.toContain(
+      '<ul class="offre">',
+    );
   });
 });

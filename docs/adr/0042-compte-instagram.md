@@ -32,5 +32,20 @@ publiés sont relayés, et les images reprises le sont avec crédit (ADR 0034).
 
 - Un nouveau format (itinéraire de la semaine, actu, portrait d'acteur) s'ajoute comme une
   fonction de `src/lib/instagram.ts`, avec ses tests.
+
+## Complément du 13 décembre 2026 : les trois publications de la semaine
+
+- `pnpm instagram` prépare désormais les trois publications prévues par la stratégie, chacune
+  dans un sous-dossier de `instagram/<lundi>/` : `1-lundi-agenda/` (le carrousel ci-dessus),
+  `2-mercredi-itineraire/` (la carte de la trace puis la fiche du parcours) et
+  `3-vendredi-actu/` ou `3-vendredi-portrait/` (une image).
+- Les contenus tournent sans état, d'après le rang de la semaine depuis le 5 janvier 2026 :
+  un itinéraire publié par semaine, par ordre de slug ; le vendredi, une semaine sur deux
+  l'actu publiée la plus récente des 14 jours précédents, l'autre un portrait d'acteur publié,
+  pris dans un ordre mêlé et stable pour tourner entre catégories et communes (neutralité).
+- La carte de l'itinéraire est un tracé SVG de la trace sur fond uni, sans fond de carte, avec
+  le crédit de la trace (auteur et licence). Le portrait n'affiche pas le logo de la structure,
+  dont l'usage sur Instagram n'est pas couvert par l'ADR 0031.
+- La publication reste manuelle, comme pour le carrousel du lundi.
 - Les couleurs des types sont recopiées de `src/styles/tokens.css` : une nouvelle couleur de
   type se reporte aux deux endroits.
