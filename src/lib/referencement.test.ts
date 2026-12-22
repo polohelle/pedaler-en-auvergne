@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estIndexable, genererPlanDuSite, urlAbsolue } from './referencement';
+import { estIndexable, genererPlanDuSite, titreLocal, urlAbsolue } from './referencement';
 
 const SITE = 'https://pedalerenauvergne.fr';
 
@@ -47,5 +47,17 @@ describe('genererPlanDuSite', () => {
         '',
       ].join('\n'),
     );
+  });
+});
+
+describe('titreLocal', () => {
+  it('ajoute la commune avec sa préposition', () => {
+    expect(titreLocal('Vélo Test, réparateur', 'Riom')).toBe('Vélo Test, réparateur à Riom');
+    expect(titreLocal('Bourse aux vélos', 'Le Cendre')).toBe('Bourse aux vélos au Cendre');
+  });
+
+  it('ne répète pas une commune déjà nommée, accents et casse mis à part', () => {
+    expect(titreLocal('Boucle de Volvic', 'Volvic')).toBe('Boucle de Volvic');
+    expect(titreLocal('Ronde de chatel-guyon', 'Châtel-Guyon')).toBe('Ronde de chatel-guyon');
   });
 });

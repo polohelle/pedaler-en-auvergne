@@ -25,6 +25,7 @@ export const pages = [
   { nom: 'article', chemin: '/actus/2026-10-01-article-test/' },
   { nom: 'brève', chemin: '/actus/2026-10-05-breve-test/' },
   { nom: 'à propos', chemin: '/a-propos/' },
+  { nom: 'questions fréquentes', chemin: '/questions/' },
   { nom: 'mentions légales', chemin: '/mentions-legales/' },
   { nom: 'hors connexion', chemin: '/hors-ligne/' },
 ] as const;

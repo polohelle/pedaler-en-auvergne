@@ -11,7 +11,7 @@ import Vignette from '@components/Vignette.astro';
 import Base from '@layouts/Base.astro';
 import { formaterPlage } from '@lib/dates';
 import { donneesEvenement } from '@lib/donnees-structurees';
-import { urlAbsolue } from '@lib/referencement';
+import { titreLocal, urlAbsolue } from '@lib/referencement';
 import { acteursPublies, evenementsVisibles } from '@services/contenus';
 
 export const getStaticPaths = (async () => {
@@ -40,7 +40,7 @@ const donnees = donneesEvenement(data, {
 });
 ---
 
-<Base titre={data.titre} {description} {image} {donnees}>
+<Base titre={titreLocal(data.titre, data.commune)} {description} {image} {donnees}>
   <article class={`type-${data.type}`}>
     <div class="tete-evenement">
       <PastilleDate date={data.debut} />
