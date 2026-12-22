@@ -1,4 +1,4 @@
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import { writeFile } from 'node:fs/promises';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
@@ -78,6 +78,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Script d'enregistrement en fichier séparé (registerSW.js), compatible avec la CSP.
       injectRegister: 'script',
+      // Les icônes sont déjà précachées par globPatterns ; la v2 les ajouterait une seconde
+      // fois sous une clé commençant par « / ».
+      includeManifestIcons: false,
       manifest: {
         id: '/',
         name: SITE.nom,
@@ -102,7 +105,7 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['_astro/*.{css,js}', '*.{svg,png,ico}', ...PAGES_HORS_CONNEXION],
         manifestTransforms: [clesDePrecache],
         // Pas de repli global façon application monopage : chaque page reste une vraie page.
