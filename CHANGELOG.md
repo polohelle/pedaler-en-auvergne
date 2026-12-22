@@ -1,5 +1,60 @@
 # Changelog
 
+## [0.7.0](https://github.com/polohelle/pedaler-en-auvergne/compare/pedaler-en-auvergne-v0.6.0...pedaler-en-auvergne-v0.7.0) (2026-12-22)
+
+
+### Nouveautés
+
+* posts Instagram du mercredi (itinéraire) et du vendredi (actu ou portrait) ([c8f2927](https://github.com/polohelle/pedaler-en-auvergne/commit/c8f2927658cc6a1abf73b83ade109af5d3dc61a8))
+* posts Instagram du mercredi (itinéraire) et du vendredi (actu ou portrait) ([18a8a0b](https://github.com/polohelle/pedaler-en-auvergne/commit/18a8a0b657b55f1fbb1e7cf91125987e709f3e11))
+* questions fréquentes, titres locaux et stratégie de diffusion ([5bfc8af](https://github.com/polohelle/pedaler-en-auvergne/commit/5bfc8afda94a060fb8b7ce94eb870caa8d060b5d))
+* questions fréquentes, titres locaux et stratégie de diffusion (GTM) ([8ff3639](https://github.com/polohelle/pedaler-en-auvergne/commit/8ff3639bb1c2252b7f0fa498dfbca9c02fb0608a))
+* un site plus humain et chaleureux ([#132](https://github.com/polohelle/pedaler-en-auvergne/issues/132)) ([45cd063](https://github.com/polohelle/pedaler-en-auvergne/commit/45cd063faba59295ef5c3678644b61252ae28928))
+
+
+### Documentation
+
+* note de veille de la semaine 48, Clermont Auvergne reconnu comme SERM ([57180fc](https://github.com/polohelle/pedaler-en-auvergne/commit/57180fcccf2a2f66d079ea369ae943a08002c82e))
+* note de veille de la semaine 49, lettre ouverte de Vélo-Cité 63 ([06b447d](https://github.com/polohelle/pedaler-en-auvergne/commit/06b447d7ce57cc16e899baa240ed05ce7711081f))
+* site du Mozac Cyclo Club dans le carnet de veille ([ddb2d75](https://github.com/polohelle/pedaler-en-auvergne/commit/ddb2d75bbc635d7eab0a773612db410e40635f75))
+* site du Mozac Cyclo Club dans le carnet de veille ([a17227c](https://github.com/polohelle/pedaler-en-auvergne/commit/a17227c3185bad61f63e0f9ef3f516823965d6e1))
+* sites des communes dans le carnet de veille, réunion publique de Beaumont ([49d0345](https://github.com/polohelle/pedaler-en-auvergne/commit/49d0345fe8295ecc43c02ad05d296b2d961ae573))
+* veille de la semaine 47, stand Gergovia du 24 novembre reporté ([bef6ec8](https://github.com/polohelle/pedaler-en-auvergne/commit/bef6ec8fee815f1f18282cf22b68311a25705659))
+* veille de la semaine 48, Clermont Auvergne reconnu comme SERM ([088bb79](https://github.com/polohelle/pedaler-en-auvergne/commit/088bb799c5d610c0a94c4012710f5b5c5a29cbdc))
+* veille de la semaine 49, lettre ouverte de Vélo-Cité 63 ([de9e441](https://github.com/polohelle/pedaler-en-auvergne/commit/de9e441354f8dacc36ebf922e3d665048fffb328))
+* veille de la semaine 50 ([4847dbe](https://github.com/polohelle/pedaler-en-auvergne/commit/4847dbecd989cca0be424f9c030a914e30436844))
+* veille de la semaine 51 ([e88a8ae](https://github.com/polohelle/pedaler-en-auvergne/commit/e88a8aeef6458af2e51907bd1d6d151b07ee7ec8))
+* veille de la semaine 51, passage du 14/12 ([3c70d1e](https://github.com/polohelle/pedaler-en-auvergne/commit/3c70d1e56b09a363fe3f191c7de29ee8f9b88d20))
+* veille de la semaine 51, passage du 16/12 ([65b0f02](https://github.com/polohelle/pedaler-en-auvergne/commit/65b0f02ce3b9dbff36710bb76e658468cfa8b6ce))
+* veille de la semaine 51, passage du 17/12 ([2d4f1ee](https://github.com/polohelle/pedaler-en-auvergne/commit/2d4f1ee608b42530c2cea7f0518758a1c5b5539b))
+* veille de la semaine 51, passage du 18/12 ([3b2086f](https://github.com/polohelle/pedaler-en-auvergne/commit/3b2086f24ab16741c58024e8d7c125f94ed15b5a))
+* veille de la semaine 51, passage du 20/12 ([02b52ae](https://github.com/polohelle/pedaler-en-auvergne/commit/02b52ae585cd0cb4aa093af4840ba29b96e802d6))
+* veille de la semaine 52 ([316ef1c](https://github.com/polohelle/pedaler-en-auvergne/commit/316ef1c116b13f466ea574eb44c44bb27f6e7eac))
+* veille de la semaine 52, passage du 21/12 ([7f8bf29](https://github.com/polohelle/pedaler-en-auvergne/commit/7f8bf2950143b02388f37e59ccfcd5c63f9a1b3c))
+* veille du 1er décembre, épreuves régionales 2027 ([c1add06](https://github.com/polohelle/pedaler-en-auvergne/commit/c1add060aab9aea1d525ac6e628623473f09f14a))
+* veille du 20 novembre, stand Gergovia du 24 reporté ([f66e917](https://github.com/polohelle/pedaler-en-auvergne/commit/f66e91769d31982334760c3216dec4a9335a2592))
+* veille du 21 novembre, appel des commerçants contre le « pied à terre » ([694ef6a](https://github.com/polohelle/pedaler-en-auvergne/commit/694ef6aa3d05a05e6c5b5dca0d96280d4add6006))
+* veille du 21 novembre, appel des commerçants contre le « pied à terre » ([1cbf9e8](https://github.com/polohelle/pedaler-en-auvergne/commit/1cbf9e82cd626b9b30408429c38aa42dc749c4a4))
+* veille du 22 novembre, l'adjoint au commerce répond aux commerçants ([cdb07c2](https://github.com/polohelle/pedaler-en-auvergne/commit/cdb07c2b63d8e4694fc700421d1ff74c38614e8f))
+* veille du 22 novembre, l'adjoint au commerce répond aux commerçants ([667bff6](https://github.com/polohelle/pedaler-en-auvergne/commit/667bff6aba98e7745a9f1fa614a281392f985167))
+* veille du 25 novembre, arrêté SERM et prix InspiRe ([f6eb3b1](https://github.com/polohelle/pedaler-en-auvergne/commit/f6eb3b1eb1c2e6815ba00b76afbce63e8dc451c7))
+* veille du 25 novembre, arrêté SERM et prix InspiRe ([81388bb](https://github.com/polohelle/pedaler-en-auvergne/commit/81388bbb9555cb562531a27b084a6c9bb0cf3af1))
+* veille du 27 novembre, vélorution de Noël place de Jaude ([e82e000](https://github.com/polohelle/pedaler-en-auvergne/commit/e82e0000179e1e3007112527ebc62374124cc85b))
+* veille du 27 novembre, vélorution de Noël place de Jaude ([fe89e41](https://github.com/polohelle/pedaler-en-auvergne/commit/fe89e41461b4b91a4b6f844409cb87993ce89bf3))
+* veille du 3 décembre, secteur des Toulaits à Cournon ([fcaa56d](https://github.com/polohelle/pedaler-en-auvergne/commit/fcaa56d10998fa9daa5f035eda16d8ee8fab936d))
+* veille du 4 décembre, collectif CHOP et plan de mobilité Michelin–RLV ([2fe9ab1](https://github.com/polohelle/pedaler-en-auvergne/commit/2fe9ab1916ec0414037c3ceb19c72140d20f8779))
+* veille du 4 décembre, convention Michelin–RLV en attente de confirmation ([7b4910a](https://github.com/polohelle/pedaler-en-auvergne/commit/7b4910acc713bcd16dc063e9e378faa4aa1bd3f5))
+* veille du 6 décembre, mesures de l'Alliance pour le vélo ([402d060](https://github.com/polohelle/pedaler-en-auvergne/commit/402d0604c4cafc549f4da2f81709e3254d5e7379))
+* veille semaine 49, sites des communes et épreuves régionales 2027 ([f148ec0](https://github.com/polohelle/pedaler-en-auvergne/commit/f148ec0a1f3bfeb13fbf45048bdfab773b887073))
+* veille semaine 49, suite ([3185c3d](https://github.com/polohelle/pedaler-en-auvergne/commit/3185c3d36538d70555e26858c56e2c85bee1d6c9))
+* veille semaine 49, suite du 4 décembre ([9958129](https://github.com/polohelle/pedaler-en-auvergne/commit/9958129c11a400076d6ae62ab3cd30ce6734b6e9))
+* veille semaine 49, suite du 6 décembre ([d2e8001](https://github.com/polohelle/pedaler-en-auvergne/commit/d2e80019983d2b169fbe158b1a61c18c64ea8087))
+* veille semaine 50, piste Gerzat–Ménétrol ([c269e8a](https://github.com/polohelle/pedaler-en-auvergne/commit/c269e8ad27ff8fcbfa651ce7a300c8f129cbb486))
+* **veille:** semaine 46, passage du 15 novembre ([d23adea](https://github.com/polohelle/pedaler-en-auvergne/commit/d23adeabca382fc03762c0765e0d78436d48edcb))
+* **veille:** semaine 46, passage du 15 novembre ([7f02133](https://github.com/polohelle/pedaler-en-auvergne/commit/7f021335bb20eac7211edc705e31fd278c42fb9c))
+* **veille:** semaine 47, passage du 18 novembre ([42b0a99](https://github.com/polohelle/pedaler-en-auvergne/commit/42b0a99f157af1a4a054cdf22dfcb303da44e294))
+* **veille:** semaine 47, passage du 18 novembre ([31795df](https://github.com/polohelle/pedaler-en-auvergne/commit/31795dfb7e68531335da464405baeeb1f56aa82f))
+
 ## [0.6.0](https://github.com/polohelle/pedaler-en-auvergne/compare/pedaler-en-auvergne-v0.5.1...pedaler-en-auvergne-v0.6.0) (2026-11-13)
 
 
