@@ -17,7 +17,8 @@ const PAGES_PRECACHEES = [
 
 test.describe('service worker', () => {
   const sw = readFileSync(join(dist, 'sw.js'), 'utf8');
-  const precache = [...sw.matchAll(/\{url:"([^"]+)",revision:/g)].map(([, url]) => url);
+  // Guillemets droits (v1 de @vite-pwa/astro) ou accents graves (v2) selon le minifieur.
+  const precache = [...sw.matchAll(/\{url:(["`])([^"`]+)\1,revision:/g)].map(([, , url]) => url);
 
   test('précache les pages HTML consultables hors connexion', () => {
     expect(precache).toEqual(expect.arrayContaining(PAGES_PRECACHEES));
@@ -33,7 +34,7 @@ test.describe('service worker', () => {
   });
 
   test('replie sur la page hors connexion, qui est précachée', () => {
-    expect(sw).toContain('"/hors-ligne/"');
+    expect(sw).toMatch(/fallbackURL:(["`])\/hors-ligne\/\1/);
   });
 });
 
