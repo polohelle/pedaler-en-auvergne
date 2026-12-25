@@ -10,7 +10,7 @@ departement: '63'
 organisateur: issoire-sport-organisation
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163191024/prix-albert-pelissero/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Issoire Sport Organisation réunit quatre courses sur route le même dimanche à Issoire : les
