@@ -11,7 +11,7 @@ organisateur: la-licorne-saint-germain-lembron
 tarif: Gratuit
 source_url: https://pommesdelune.fr/event/2027/1/30/34580-les-tournees-du-lembron-a-velo
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Balade à vélo en famille, de niveau facile, proposée par La Licorne, l'espace de vie sociale de

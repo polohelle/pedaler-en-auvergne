@@ -12,7 +12,7 @@ tarif: Adhésion à Vélo-Cité 63 (5 € pour un an), sur inscription
 inscription_url: https://www.velocite63.fr/Velo-Ecole
 source_url: https://pouet.chapril.org/@velocite63/117874718818336781
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Première séance de 2027 de la vélo-école de Vélo-Cité 63, désormais le samedi après-midi.
