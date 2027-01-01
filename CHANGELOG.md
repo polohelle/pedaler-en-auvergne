@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.1](https://github.com/polohelle/pedaler-en-auvergne/compare/pedaler-en-auvergne-v0.7.0...pedaler-en-auvergne-v0.7.1) (2027-01-01)
+
+
+### Corrections
+
+* **deps:** forcer domutils 4.1.2 sous css-select ([10a1453](https://github.com/polohelle/pedaler-en-auvergne/commit/10a145317b27273aca26b4c0b618133687c79a08))
+
+
+### Documentation
+
+* veille de la semaine 52 (suite) ([7e0daaa](https://github.com/polohelle/pedaler-en-auvergne/commit/7e0daaae734fe868f4d3d0d020354ac6973285b4))
+* veille de la semaine 52, passage du 23/12 ([ac60b96](https://github.com/polohelle/pedaler-en-auvergne/commit/ac60b96b342974b787e106f1016f8cdcfa4c66aa))
+* veille de la semaine 52, passage du 27/12 ([8435fe3](https://github.com/polohelle/pedaler-en-auvergne/commit/8435fe34a2f3d057ab1bb5ef2afef5588eb4560a))
+* veille de la semaine 53, passage du 31/12 ([0482b4a](https://github.com/polohelle/pedaler-en-auvergne/commit/0482b4ab3b5505f0c401d192d70fb9c80fb82378))
+* veille des semaines 52 (fin) et 53 ([1f8e28f](https://github.com/polohelle/pedaler-en-auvergne/commit/1f8e28f8a1e0a7d66e9cae8ceceb9c18c5acddb8))
+
 ## [0.7.0](https://github.com/polohelle/pedaler-en-auvergne/compare/pedaler-en-auvergne-v0.6.0...pedaler-en-auvergne-v0.7.0) (2026-12-22)
 
 
