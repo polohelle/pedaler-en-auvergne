@@ -9,7 +9,7 @@ commune: Saint-Flour
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115014053/grand-prix-de-la-ville-de-st-flour-open-123-access-1234/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Courses du 14 Juillet à Saint-Flour, organisées par le Vélo Club du Pays de Saint-Flour : Grand

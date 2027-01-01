@@ -10,7 +10,7 @@ departement: '63'
 organisateur: velo-club-riomois
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163044042/prix-de-la-ville-de-riom-access-feminines/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club riomois organise le Prix de la ville de Riom, avec une course Access ouverte aux

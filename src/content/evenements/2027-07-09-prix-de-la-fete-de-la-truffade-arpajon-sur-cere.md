@@ -9,7 +9,7 @@ commune: Arpajon-sur-Cère
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115072023/arpajon-sur-cere-prix-de-la-fete-de-la-truffade-open-123-acces-1234/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Course sur route organisée par le Vélo Club Sansac-Arpajon pendant la fête de la Truffade à

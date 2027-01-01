@@ -9,7 +9,7 @@ commune: Boisset
 departement: '15'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4115029103/trophee-groupama-chateau-de-naucaze-open123-access/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Le Vélo Club maursois organise autour du château de Naucaze une journée de courses sur route :

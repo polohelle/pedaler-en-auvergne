@@ -10,7 +10,7 @@ departement: '63'
 organisateur: velo-club-cournon-d-auvergne
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4163048025/cournon-dauvergne-13eme-criterium-open-2-a-access-4/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Treizième critérium de Cournon-d'Auvergne, organisé par le Vélo Club de Cournon-d'Auvergne pour

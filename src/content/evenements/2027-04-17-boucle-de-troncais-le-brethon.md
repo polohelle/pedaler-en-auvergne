@@ -9,7 +9,7 @@ commune: Le Brethon
 departement: '03'
 source_url: https://competitions.ffc.fr/calendrier/competition/2027/C4103105029/36-eme-boucle-de-troncais-souvenir-robert-guillaumin/
 source: agent
-statut: a_valider
+statut: publie
 ---
 
 Trente-sixième Boucle de Tronçais, course sur route en souvenir de Robert Guillaumin, organisée
